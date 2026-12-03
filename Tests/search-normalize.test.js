@@ -14,5 +14,7 @@ test('collection queries match species despite spaces, punctuation and accents',
     assert.ok(normalize(animal.name+' '+animal.latin).includes(normalize(query)),query);
   }
   assert.equal(normalize('Angelfísh'),'angelfish');
-  assert.equal(normalize('cafe\u0301'),'cafe');
+  assert.equal(normalize('café'),'cafe');
+  assert.equal(normalize('blue—green'),'blue green');
+  assert.equal(normalize('blue‑green'),'blue green');
 });
